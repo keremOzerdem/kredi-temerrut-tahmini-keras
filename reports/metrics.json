@@ -1,0 +1,50 @@
+{
+  "LogisticRegression": {
+    "AUC": 0.7574,
+    "Gini": 0.5148,
+    "KS": 0.3818,
+    "PR_AUC": 0.2397
+  },
+  "LightGBM": {
+    "AUC": 0.7761,
+    "Gini": 0.5522,
+    "KS": 0.4119,
+    "PR_AUC": 0.2681
+  },
+  "Keras_BCE": {
+    "AUC": 0.7592,
+    "Gini": 0.5185,
+    "KS": 0.3829,
+    "PR_AUC": 0.242
+  },
+  "Keras_ClassWeight": {
+    "AUC": 0.7617,
+    "Gini": 0.5234,
+    "KS": 0.3874,
+    "PR_AUC": 0.2464
+  },
+  "Keras_Focal": {
+    "AUC": 0.7616,
+    "Gini": 0.5233,
+    "KS": 0.3859,
+    "PR_AUC": 0.2482
+  },
+  "Keras_Tuned": {
+    "AUC": 0.7614,
+    "Gini": 0.5227,
+    "KS": 0.3872,
+    "PR_AUC": 0.2443
+  },
+  "Istanbul_Keras_test": {
+    "AUC": 0.9399,
+    "Gini": 0.8797,
+    "KS": 0.8471,
+    "PR_AUC": 0.9199
+  },
+  "Istanbul_LightGBM_test": {
+    "AUC": 0.9444,
+    "Gini": 0.8887,
+    "KS": 0.868,
+    "PR_AUC": 0.9219
+  }
+}

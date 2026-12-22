@@ -1,0 +1,9 @@
+model,varyant,tohum,AUC,Gini,KS,PR_AUC
+Keras,Cinsiyetli,42,0.7636,0.5272,0.3967,0.2561
+Keras,Cinsiyetli,43,0.7624,0.5248,0.3927,0.2579
+Keras,Cinsiyetli,44,0.7641,0.5281,0.3932,0.2549
+Keras,Cinsiyetsiz,42,0.7624,0.5248,0.3973,0.2537
+Keras,Cinsiyetsiz,43,0.7628,0.5256,0.3918,0.2441
+Keras,Cinsiyetsiz,44,0.7632,0.5263,0.3954,0.2542
+LightGBM,Cinsiyetli,42,0.7761,0.5521,0.4226,0.2734
+LightGBM,Cinsiyetsiz,42,0.774,0.5479,0.416,0.2688
