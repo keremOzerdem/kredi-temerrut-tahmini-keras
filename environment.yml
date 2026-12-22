@@ -1,0 +1,25 @@
+name: homecredit-dl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - pyarrow
+  - scikit-learn
+  - lightgbm
+  - matplotlib
+  - seaborn
+  - jupyterlab
+  - ipykernel
+  - joblib
+  - pip:
+      - tensorflow
+      - keras-tuner
+      - tensorboard
+      - shap
+      - onnx
+      - tf2onnx
+      - onnxruntime
+      - jupytext

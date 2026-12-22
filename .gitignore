@@ -1,0 +1,9 @@
+# Kaggle verisi yarışma kuralları gereği paylaşılamaz
+data/*
+!data/README.md
+matlab/test_inputs.csv
+matlab/test_expected.csv
+models/tuner/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
