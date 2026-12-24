@@ -19,7 +19,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:24px;margin:0}selec
 </style></head><body><main>
 <h1>Kredi Risk Hesaplayıcı</h1><p class="sub">Başvuru bilgilerini değiştirin, Keras modeli ödenmeme riskini anında hesaplasın.</p>
 <div class="grid"><section aria-label="Başvuru bilgileri"><div class="pre" id="pre"></div><div id="form"></div></section>
-<section class="res" aria-label="Sonuç"><h2>Temerrüt olasılığı</h2><div class="big" id="pd" aria-live="polite"></div><div class="tag" id="tag"></div>
+<section class="res" aria-label="Sonuç"><h2>Temerrüt olasılığı</h2><div class="big" id="pd" aria-live="polite"></div><div class="tag" id="tag"></div><p class="hint" id="warn" hidden></p>
 <div class="scale"><div class="pin" id="pin"></div></div><div class="ends"><span>En güvenli</span><span>En riskli</span></div>
 <div style="margin-top:12px"><div class="kv"><span>Kredi skoru</span><b id="score"></b></div><div class="kv"><span>Hesaplanan taksit</span><b id="ann"></b></div><div class="kv"><span>Ortalama başvurunun riski</span><b id="avg"></b></div><div class="kv"><span>Test başvuruları içindeki yeri</span><b id="pct"></b></div></div>
 <div class="why"><h2 style="margin-bottom:2px">Riski ne değiştirdi?</h2><p class="ends" style="margin-bottom:10px">Tipik başvuruya göre her bilginin riske etkisi</p><div id="why"></div></div></section></div>
@@ -73,8 +73,8 @@ function draw(){
   F.forEach(([k,,,,,f])=>{$(k).value=S[k];$("o_"+k).textContent=f(S[k]);$(k).setAttribute("aria-valuetext",f(S[k]))});$("occ").value=S.occ;$("edu").value=S.edu;
   const p=risk(S);let q=M.q.findIndex(v=>p<v);if(q<0)q=100;
   const [t,c]=p>=M.q[85]?["Yüksek risk","#B4510F"]:p>=M.q[50]?["Orta risk","#5B6472"]:["Düşük risk","#2459C4"];
-  $("pd").textContent="%"+nf(p*100,1);$("tag").textContent=t;$("tag").style.background=c;$("pin").style.left=Math.min(q,99.5)+"%";$("score").textContent=nf(toScore(p));$("ann").textContent=nf(S.credit/S.term);$("hint").textContent=`Gerçek veride bu tutara yakın kredilerin %${nf(M.cr.find(c=>S.credit<=c[0])[1],1)}'i temerrüde düştü.`.replace(/(,\d)'i/,"$1 kadarı");$("avg").textContent="%"+nf(M.avg*100,1);
-  $("pct").textContent=q>=50?`%${Math.min(q,99)} kadarından daha riskli`:`%${Math.min(100-q,99)} kadarından daha güvenli`;
+  $("pd").textContent="%"+nf(p*100,1);$("tag").textContent=t;$("tag").style.background=c;$("pin").style.left=Math.min(q,99.5)+"%";const hi=n=>M.num.find(c=>c.n==n).hi,wa=S.credit/S.term/S.income>hi("ANNUITY_INCOME_RATIO"),wc=S.credit/S.income>hi("CREDIT_INCOME_RATIO");$("warn").hidden=!(wa||wc);$("warn").textContent=`Bu gelire göre ${wa?"taksit":"kredi tutarı"} çok yüksek. Veride böyle başvuru neredeyse yok, tahmin kesin değildir.`;$("score").textContent=nf(toScore(p));$("ann").textContent=nf(S.credit/S.term);$("hint").textContent=`Gerçek veride bu tutara yakın kredilerin %${nf(M.cr.find(c=>S.credit<=c[0])[1],1)}'i temerrüde düştü.`.replace(/(,\d)'i/,"$1 kadarı");$("avg").textContent="%"+nf(M.avg*100,1);
+  $("pct").textContent=q>50?`%${Math.min(q,99)} kadarından daha riskli`:`%${Math.min(100-q,99)} kadarından daha güvenli`;
   const w=Object.keys(NAMES).map(k=>[k,(p-risk({...S,[k]:TYP[k]}))*100]).filter(x=>Math.abs(x[1])>=.05).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6),mx=Math.max(2,...w.map(x=>Math.abs(x[1])));
   $("why").innerHTML=w.length?w.map(([k,d])=>`<div class="r"><span>${NAMES[k]}</span><div class="tr"><div class="bar" style="width:${Math.abs(d)/mx*50}%;${d>0?"left:50%;background:var(--or)":"right:50%;background:var(--blue)"}"></div></div><span>${d>0?"+":"−"}${nf(Math.abs(d),1)} puan</span></div>`).join(""):"<p>Bütün bilgiler tipik değerde.</p>";
 }
