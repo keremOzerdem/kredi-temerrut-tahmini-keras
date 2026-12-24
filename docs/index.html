@@ -61,7 +61,7 @@ const M={"cr":[[202500.0,6.9],[270000.0,7.6],[385164.0,9.7],[513531.0,9.7],[6469
 const model=makeModel(M),$=i=>document.getElementById(i),nf=(v,d=0)=>v.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const F=[["income","Gelir",27000,600000,1000,v=>nf(v)],["credit","Kredi tutarı",45000,2000000,5000,v=>nf(v)],["term","Yaklaşık vade (taksit sayısı)",9,38,1,v=>nf(v)],["ext","Dış kredi skoru",0.05,0.85,0.01,v=>nf(v,2)],["debt","Diğer kurumlardaki borç / kredi oranı",0,1,0.01,v=>"%"+nf(v*100)],["age","Yaş",21,69,1,v=>nf(v)],["job","Çalışma süresi",0,40,0.5,v=>nf(v,v%1?1:0)+" yıl"]];
 const OCC={Laborers:"İşçi","Low-skill Laborers":"Vasıfsız işçi",Drivers:"Şoför","Sales staff":"Satış personeli","Core staff":"Ofis personeli","Medicine staff":"Sağlık personeli",Accountants:"Muhasebeci",Managers:"Yönetici"};
-const EDU={"Lower secondary":"Ortaokul","Secondary / secondary special":"Lise","Incomplete higher":"Üniversite (yarım)","Higher education":"Üniversite","Academic degree":"Lisansüstü"};
+const EDU={"Lower secondary":"Ortaokul","Secondary / secondary special":"Lise","Incomplete higher":"Önlisans","Higher education":"Üniversite","Academic degree":"Lisansüstü"};
 const NAMES={income:"Gelir",credit:"Kredi tutarı",term:"Vade",ext:"Dış skor",debt:"Borç oranı",age:"Yaş",job:"Çalışma süresi",occ:"Meslek",edu:"Eğitim"};
 const TYP=M.typ,PRE={"Tipik başvuru":TYP,"Güvenli örnek":{...TYP,income:270000,credit:450000,term:19,ext:.72,debt:.05,age:48,job:14,occ:"Accountants",edu:"Higher education"},"Riskli örnek":{...TYP,income:90000,credit:540000,term:15,ext:.2,debt:.85,age:24,job:.5,occ:"Low-skill Laborers",edu:"Lower secondary"}};
 let S={...TYP};
