@@ -1,6 +1,7 @@
 # Kredi Temerrüt Tahmini: Keras ile Derin Öğrenme
 
 Eskişehir Osmangazi Üniversitesi, Deep Learning dersi projesi (Aralık 2026).
+Hazırlayanlar: Ilgıt Ekici, Kerem Rıza Özerdem
 
 Bir kredi başvurusunun temerrüde düşme olasılığını (PD) Keras ile tahmin eden sınıflandırma modeli.
 
